@@ -10,8 +10,8 @@ type Room struct {
 
 type Colony struct {
 	QuantityOfAnts int
-	TunnelCount    int
 	ListOfMapRooms map[string]*Room
+	ListOfTunnels  []Tunnel
 	StartRoom      *Room
 	EndRoom        *Room
 	StepsList      []string
@@ -20,4 +20,9 @@ type Colony struct {
 type Ant struct {
 	AntNumber   int
 	CurrentRoom *Room
+}
+
+type Tunnel struct {
+	From string
+	To   string
 }
