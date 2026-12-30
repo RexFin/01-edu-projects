@@ -1,0 +1,7 @@
+5
+##start
+A 0 0
+##end
+B 1 0
+A-C
+C-B

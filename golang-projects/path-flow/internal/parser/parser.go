@@ -29,11 +29,7 @@ func Parse(reader io.Reader) (colony.Colony, error) {
 		}
 
 		if line == "##start" || line == "##end" {
-			if pending != "" {
-				return farm, fmt.Errorf("invalid data format")
-			}
-
-			if tunnelsStarted {
+			if !antsRead || pending != "" || tunnelsStarted {
 				return farm, fmt.Errorf("invalid data format")
 			}
 

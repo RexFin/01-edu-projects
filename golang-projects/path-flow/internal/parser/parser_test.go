@@ -60,6 +60,9 @@ func TestParse(t *testing.T) {
 		{"malformed tunnel", replace("1-2\n", "1-2-0\n"), nil},
 		{"room after tunnel", replace("1-2\n", "1-2\n3 0 0\n"), nil},
 		{"start marker after tunnel", replace("1-2\n", "1-2\n##start\n3 0 0\n"), nil},
+		{"start marker before ants", "##start\n" + validColony, nil},
+		{"end marker before ants", "##end\n" + validColony, nil},
+		{"start marker before ant count", "##start\n5\n1 -2 0\n##end\n0 3 -4\n1-0\n", nil},
 	}
 
 	for _, test := range tests {
